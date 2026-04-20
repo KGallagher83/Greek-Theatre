@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Introduction to Greek Theatre</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #faf8f4;
+    --bg2: #f2ede4;
+    --bg3: #e8e0d0;
+    --ink: #1a1612;
+    --ink2: #4a4035;
+    --ink3: #8a7a68;
+    --gold: #c8922a;
+    --gold-l: #f0d080;
+    --terracotta: #b85c38;
+    --terra-l: #f5d5c8;
+    --sage: #5a7a52;
+    --sage-l: #d8ead5;
+    --cobalt: #2a4a8a;
+    --cobalt-l: #d0daf5;
+    --border: rgba(26,22,18,0.12);
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body: 'Source Sans 3', system-ui, sans-serif;
+    --radius: 10px;
+    --radius-lg: 16px;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 0;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* ── HEADER ── */
+  .site-header {
+    background: var(--ink);
+    color: var(--bg);
+    padding: 2.5rem 2rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .site-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 80% 50%, rgba(200,146,42,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 20% 80%, rgba(184,92,56,0.12) 0%, transparent 70%);
+  }
+  .header-inner { position: relative; max-width: 680px; margin: 0 auto; }
+  .header-kicker {
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--gold-l);
+    margin-bottom: 10px;
+  }
+  .header-title {
+    font-family: var(--font-display);
+    font-size: clamp(26px, 5vw, 38px);
+    font-weight: 600;
+    line-height: 1.15;
+    color: #fff;
+    margin-bottom: 10px;
+  }
+  .header-sub {
+    font-size: 14px;
+    color: rgba(255,255,255,0.55);
+    font-weight: 300;
+  }
+  .header-meta {
+    display: flex;
+    gap: 20px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+  .meta-pill {
+    font-size: 12px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.7);
+    font-weight: 400;
+  }
+
+  /* ── PROGRESS ── */
+  .progress-bar-wrap {
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .progress-bar-inner { max-width: 680px; margin: 0 auto; display: flex; align-items: center; gap: 14px; }
+  .prog-dots { display: flex; gap: 6px; }
+  .prog-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--bg3);
+    border: 1.5px solid var(--border);
+    cursor: pointer;
+    transition: all .2s;
+  }
+  .prog-dot.done { background: var(--sage); border-color: var(--sage); }
+  .prog-dot.active { background: var(--gold); border-color: var(--gold); transform: scale(1.4); }
+  .prog-label { font-size: 12px; color: var(--ink3); margin-left: auto; font-weight: 500; }
+
+  /* ── MAIN ── */
+  .main { max-width: 680px; margin: 0 auto; padding: 2rem; }
+
+  /* ── PANELS ── */
+  .panel { display: none; animation: fadeIn .3s ease; }
+  .panel.visible { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  .section-tag {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 16px;
+    line-height: 1.25;
+  }
+  .section-body { font-size: 15px; color: var(--ink2); line-height: 1.7; }
+  .section-body strong { color: var(--ink); font-weight: 600; }
+  .section-body em { font-family: var(--font-display); font-style: italic; }
+
+  /* ── CARDS ── */
+  .card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+  .card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+  }
+  .card-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .07em; color: var(--ink3); margin-bottom: 4px; }
+  .card-val { font-size: 14px; font-weight: 500; color: var(--ink); line-height: 1.4; }
+
+  /* ── SVG diagram ── */
+  .diagram-wrap {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1rem;
+    margin: 18px 0;
+  }
+  .diagram-wrap svg { width: 100%; display: block; }
+
+  /* ── BADGES ── */
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin: 3px 3px 3px 0;
+  }
+  .b-gold   { background: #fef3d8; color: #7a5515; border: 1px solid #f0d080; }
+  .b-terra  { background: var(--terra-l); color: #7a2e15; border: 1px solid #e8a890; }
+  .b-sage   { background: var(--sage-l); color: #2a4a25; border: 1px solid #a8d0a0; }
+  .b-cobalt { background: var(--cobalt-l); color: #152a6a; border: 1px solid #a0b8f0; }
+  .b-stone  { background: var(--bg3); color: var(--ink2); border: 1px solid var(--border); }
+
+  /* ── GENRE CARDS ── */
+  .genre-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px; }
+  .genre-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 16px 12px;
+    text-align: center;
+  }
+  .genre-icon { font-size: 26px; margin-bottom: 8px; }
+  .genre-name { font-family: var(--font-display); font-size: 15px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+  .genre-desc { font-size: 12px; color: var(--ink3); line-height: 1.5; }
+
+  /* ── PLAYWRIGHT LIST ── */
+  .pw-list { margin-top: 18px; display: grid; gap: 8px; }
+  .pw-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+  }
+  .pw-initial {
+    width: 36px; height: 36px; flex-shrink: 0;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .pw-name { font-size: 14px; font-weight: 600; color: var(--ink); }
+  .pw-desc { font-size: 12px; color: var(--ink3); line-height: 1.4; margin-top: 2px; }
+
+  /* ── TERMS ── */
+  .term-list { display: grid; gap: 0; margin-top: 4px; }
+  .term-row {
+    display: flex;
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    align-items: flex-start;
+  }
+  .term-row:last-child { border-bottom: none; }
+  .term-name {
+    font-size: 13px; font-weight: 600; color: var(--ink);
+    min-width: 130px; font-family: var(--font-display); font-style: italic;
+    padding-top: 1px;
+  }
+  .term-def { font-size: 13px; color: var(--ink2); line-height: 1.5; }
+
+  /* ── QUIZ ── */
+  .quiz-q {
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 6px;
+    line-height: 1.35;
+  }
+  .quiz-num { font-size: 11px; color: var(--ink3); font-weight: 600; text-transform: uppercase; letter-spacing: .07em; margin-bottom: 12px; }
+  .quiz-opts { display: grid; gap: 8px; margin-top: 14px; }
+  .quiz-btn {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 11px 16px;
+    font-size: 14px;
+    font-family: var(--font-body);
+    color: var(--ink2);
+    cursor: pointer;
+    text-align: left;
+    transition: background .15s, border-color .15s, color .15s;
+    line-height: 1.4;
+  }
+  .quiz-btn:hover:not(:disabled) { background: var(--bg3); border-color: rgba(26,22,18,0.25); }
+  .quiz-btn.correct { background: var(--sage-l); border-color: var(--sage); color: #1a3a18; }
+  .quiz-btn.wrong   { background: var(--terra-l); border-color: var(--terracotta); color: #5a1a08; }
+  .quiz-btn:disabled { cursor: default; }
+  .quiz-feedback {
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--ink3);
+    min-height: 20px;
+    font-style: italic;
+    font-family: var(--font-display);
+  }
+  .quiz-progress-track {
+    height: 3px; background: var(--bg3); border-radius: 2px; margin-bottom: 20px;
+  }
+  .quiz-progress-fill {
+    height: 3px; background: var(--gold); border-radius: 2px;
+    transition: width .4s ease;
+  }
+
+  /* ── COMPLETE ── */
+  .complete-wrap { text-align: center; padding: 2rem 0; }
+  .complete-icon { font-size: 48px; margin-bottom: 16px; }
+  .complete-title { font-family: var(--font-display); font-size: 26px; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
+  .complete-sub { font-size: 14px; color: var(--ink3); margin-bottom: 28px; line-height: 1.6; }
+  .explore-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .explore-btn {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    font-size: 13px;
+    font-family: var(--font-body);
+    color: var(--ink2);
+    cursor: pointer;
+    text-align: left;
+    transition: background .15s;
+    font-weight: 500;
+  }
+  .explore-btn:hover { background: var(--bg3); }
+  .explore-btn span { font-size: 11px; font-weight: 400; color: var(--ink3); display: block; margin-top: 2px; font-style: italic; font-family: var(--font-display); }
+
+  /* ── NAV ── */
+  .nav-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+  .nav-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 9px 22px;
+    font-size: 14px;
+    font-family: var(--font-body);
+    font-weight: 500;
+    color: var(--ink2);
+    cursor: pointer;
+    transition: background .15s, color .15s;
+  }
+  .nav-btn:hover:not(:disabled) { background: var(--bg2); color: var(--ink); }
+  .nav-btn:disabled { opacity: .3; cursor: default; }
+  .nav-btn.primary {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+  .nav-btn.primary:hover:not(:disabled) { background: var(--ink2); }
+  .nav-count { font-size: 12px; color: var(--ink3); font-weight: 500; }
+
+  @media (max-width: 500px) {
+    .card-grid { grid-template-columns: 1fr; }
+    .genre-grid { grid-template-columns: 1fr; }
+    .explore-grid { grid-template-columns: 1fr; }
+    .main { padding: 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-kicker">Ancient Drama · Humanities</div>
+    <h1 class="header-title">Introduction to<br>Greek Theatre</h1>
+    <p class="header-sub">An interactive lesson exploring the origins, conventions, and legacy of ancient drama</p>
+    <div class="header-meta">
+      <span class="meta-pill">6 sections</span>
+      <span class="meta-pill">~10 minutes</span>
+      <span class="meta-pill">Includes quiz</span>
+    </div>
+  </div>
+</header>
+
+<div class="progress-bar-wrap">
+  <div class="progress-bar-inner">
+    <div class="prog-dots" id="prog-dots"></div>
+    <div class="prog-label" id="prog-label">Section 1 of 6</div>
+  </div>
+</div>
+
+<main class="main">
+
+  <!-- PANEL 1: Origins -->
+  <section class="panel visible" id="panel-0">
+    <div class="section-tag">Section 1 — Origins</div>
+    <h2 class="section-title">Where and when did it begin?</h2>
+    <div class="section-body">
+      <p>Greek theatre emerged in <strong>Athens</strong> around the <strong>6th century BCE</strong>, growing out of religious festivals honouring <strong>Dionysus</strong> — the god of wine, fertility, and communal ecstasy. What began as choral singing and dancing evolved into one of the most influential art forms the world has ever seen.</p>
+      <p style="margin-top:12px">The <em>City Dionysia</em>, held each spring, was the most prestigious festival. Playwrights competed for prizes, and the entire city attended — including prisoners released for the occasion.</p>
+      <div class="card-grid">
+        <div class="card"><div class="card-label">Period</div><div class="card-val">~534 BCE – 300 BCE</div></div>
+        <div class="card"><div class="card-label">City of origin</div><div class="card-val">Athens, Greece</div></div>
+        <div class="card"><div class="card-label">Religious festival</div><div class="card-val">City Dionysia</div></div>
+        <div class="card"><div class="card-label">Audience size</div><div class="card-val">Up to 17,000 people</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANEL 2: Anatomy -->
+  <section class="panel" id="panel-1">
+    <div class="section-tag">Section 2 — Architecture</div>
+    <h2 class="section-title">Anatomy of a Greek theatre</h2>
+    <div class="section-body">
+      <p>Greek theatres were carved into hillsides to exploit natural acoustics. Every part had a precise purpose. The Theatre of Dionysus in Athens is the oldest known example.</p>
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 560 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram of a Greek theatre showing theatron, orchestra, skene and parados">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+              <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </marker>
+          </defs>
+          <!-- Seating tiers -->
+          <path d="M55 260 Q280 45 505 260" fill="#e8e0d0" stroke="#c8b898" stroke-width="1.2"/>
+          <path d="M90 260 Q280 82 470 260" fill="#ede6d8" stroke="#c8b898" stroke-width="0.7"/>
+          <path d="M130 260 Q280 122 430 260" fill="#f2ede4" stroke="#c8b898" stroke-width="0.7"/>
+          <path d="M170 260 Q280 162 390 260" fill="none" stroke="#c8b898" stroke-width="0.5"/>
+          <!-- Orchestra -->
+          <ellipse cx="280" cy="250" rx="75" ry="20" fill="#d8ead5" stroke="#5a7a52" stroke-width="1.2"/>
+          <text x="280" y="254" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="10" fill="#2a4a25" font-weight="600">ORCHESTRA</text>
+          <!-- Skene -->
+          <rect x="215" y="268" width="130" height="28" rx="5" fill="#fef3d8" stroke="#c8922a" stroke-width="1.2"/>
+          <rect x="232" y="268" width="20" height="22" rx="2" fill="#f0d080" opacity="0.6"/>
+          <rect x="260" y="268" width="20" height="22" rx="2" fill="#f0d080" opacity="0.6"/>
+          <rect x="308" y="268" width="20" height="22" rx="2" fill="#f0d080" opacity="0.6"/>
+          <text x="280" y="286" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="9" fill="#7a5515" font-weight="600">SKENE</text>
+          <!-- Parados aisles -->
+          <line x1="55" y1="260" x2="206" y2="268" stroke="#8a7a68" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <line x1="505" y1="260" x2="352" y2="268" stroke="#8a7a68" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <!-- Leader lines + labels -->
+          <!-- Theatron -->
+          <line x1="185" y1="140" x2="110" y2="120" stroke="#8a7a68" stroke-width="0.7" stroke-dasharray="3 2"/>
+          <circle cx="185" cy="140" r="2.5" fill="#8a7a68"/>
+          <text x="16" y="115" font-family="'Source Sans 3',sans-serif" font-size="11" fill="#1a1612" font-weight="600">Theatron</text>
+          <text x="16" y="128" font-family="'Source Sans 3',sans-serif" font-size="9" fill="#8a7a68">stepped seating</text>
+          <!-- Orchestra label -->
+          <line x1="280" y1="230" x2="240" y2="205" stroke="#8a7a68" stroke-width="0.7" stroke-dasharray="3 2"/>
+          <circle cx="280" cy="230" r="2.5" fill="#8a7a68"/>
+          <text x="140" y="200" font-family="'Source Sans 3',sans-serif" font-size="11" fill="#1a1612" font-weight="600">Orchestra</text>
+          <text x="140" y="213" font-family="'Source Sans 3',sans-serif" font-size="9" fill="#8a7a68">circular dance floor</text>
+          <!-- Skene label -->
+          <line x1="346" y1="278" x2="405" y2="272" stroke="#8a7a68" stroke-width="0.7" stroke-dasharray="3 2"/>
+          <circle cx="346" cy="278" r="2.5" fill="#8a7a68"/>
+          <text x="408" y="270" font-family="'Source Sans 3',sans-serif" font-size="11" fill="#1a1612" font-weight="600">Skene</text>
+          <text x="408" y="283" font-family="'Source Sans 3',sans-serif" font-size="9" fill="#8a7a68">backdrop building</text>
+          <!-- Parados labels -->
+          <text x="58" y="252" font-family="'Source Sans 3',sans-serif" font-size="9" fill="#8a7a68" font-style="italic">parados</text>
+          <text x="450" y="252" font-family="'Source Sans 3',sans-serif" font-size="9" fill="#8a7a68" font-style="italic">parados</text>
+        </svg>
+      </div>
+      <div>
+        <span class="badge b-stone">Theatron</span> stepped seating carved into the hillside — held thousands of citizens &nbsp;
+        <span class="badge b-sage">Orchestra</span> circular floor where the chorus danced and sang &nbsp;
+        <span class="badge b-gold">Skene</span> the "scene building" — backdrop, dressing room, entrance point &nbsp;
+        <span class="badge b-stone">Parados</span> side aisles for actors and chorus to enter and exit
+      </div>
+    </div>
+  </section>
+
+  <!-- PANEL 3: Genres -->
+  <section class="panel" id="panel-2">
+    <div class="section-tag">Section 3 — Genres &amp; Playwrights</div>
+    <h2 class="section-title">Two great genres</h2>
+    <div class="section-body">
+      <p>Greek theatre produced three dramatic forms, each with its own conventions, masks, and place within the festival programme.</p>
+      <div class="genre-grid">
+        <div class="genre-card">
+          <div class="genre-icon">😢</div>
+          <div class="genre-name">Tragedy</div>
+          <div class="genre-desc">Heroic downfall, hubris, fate. Explores suffering and moral order. Ends in disaster.</div>
+        </div>
+        <div class="genre-card">
+          <div class="genre-icon">😂</div>
+          <div class="genre-name">Comedy</div>
+          <div class="genre-desc">Satire, absurdity, happy endings. Often targeted real politicians and philosophers.</div>
+        </div>
+        <div class="genre-card">
+          <div class="genre-icon">🐾</div>
+          <div class="genre-name">Satyr play</div>
+          <div class="genre-desc">Raucous mythological farce. Performed after a trilogy of tragedies as comic relief.</div>
+        </div>
+      </div>
+      <div class="pw-list">
+        <div class="pw-row">
+          <div class="pw-initial" style="background:#fef3d8;color:#7a5515">Ae</div>
+          <div><div class="pw-name">Aeschylus <span class="badge b-terra" style="margin-left:6px;font-size:10px">Tragedy</span></div><div class="pw-desc">Father of tragedy. Introduced a second actor, making genuine dialogue possible. Wrote the <em>Oresteia</em> trilogy.</div></div>
+        </div>
+        <div class="pw-row">
+          <div class="pw-initial" style="background:#d8ead5;color:#2a4a25">So</div>
+          <div><div class="pw-name">Sophocles <span class="badge b-terra" style="margin-left:6px;font-size:10px">Tragedy</span></div><div class="pw-desc">Added a third actor and painted scenery. Wrote <em>Oedipus Rex</em>, considered the perfect tragedy by Aristotle.</div></div>
+        </div>
+        <div class="pw-row">
+          <div class="pw-initial" style="background:#d0daf5;color:#152a6a">Eu</div>
+          <div><div class="pw-name">Euripides <span class="badge b-terra" style="margin-left:6px;font-size:10px">Tragedy</span></div><div class="pw-desc">Psychological realism and controversial characters. Wrote <em>Medea</em> and <em>The Bacchae</em>. Challenged convention.</div></div>
+        </div>
+        <div class="pw-row">
+          <div class="pw-initial" style="background:#f5d5c8;color:#7a2e15">Ar</div>
+          <div><div class="pw-name">Aristophanes <span class="badge b-cobalt" style="margin-left:6px;font-size:10px">Comedy</span></div><div class="pw-desc">Master of Old Comedy. Satirised war, politics, and philosophy in <em>Lysistrata</em>, <em>The Clouds</em>, and <em>The Frogs</em>.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANEL 4: Conventions -->
+  <section class="panel" id="panel-3">
+    <div class="section-tag">Section 4 — Theatrical Conventions</div>
+    <h2 class="section-title">How plays actually worked</h2>
+    <div class="section-body">
+      <p>Greek theatre had strict rules. Understanding these conventions helps you read and watch the plays with much greater insight.</p>
+      <div class="term-list">
+        <div class="term-row">
+          <div class="term-name">The chorus</div>
+          <div class="term-def">A group of 12–15 performers who sang, danced, and commented on the action. They embodied the voice of the community and provided moral perspective on events.</div>
+        </div>
+        <div class="term-row">
+          <div class="term-name">Masks</div>
+          <div class="term-def">Large expressive masks — the <em>onkos</em> — amplified actors' voices and allowed one performer to play multiple roles. They signalled character type instantly to the audience.</div>
+        </div>
+        <div class="term-row">
+          <div class="term-name">Three actors</div>
+          <div class="term-def">All speaking roles were shared among just three male actors. Women did not perform. Masks made rapid character changes possible.</div>
+        </div>
+        <div class="term-row">
+          <div class="term-name">Deus ex machina</div>
+          <div class="term-def">A crane (<em>mechane</em>) that lowered a "god" onto the stage to resolve a seemingly impossible plot. Literally means "god from the machine." Euripides used it often.</div>
+        </div>
+        <div class="term-row">
+          <div class="term-name">Catharsis</div>
+          <div class="term-def">Aristotle's term for the emotional purging — of pity and fear — that an audience experiences after witnessing tragedy. The therapeutic power of theatre.</div>
+        </div>
+        <div class="term-row">
+          <div class="term-name">The three unities</div>
+          <div class="term-def">Aristotle argued great drama should have unity of <strong>action</strong> (one main plot), <strong>time</strong> (events within ~one day), and <strong>place</strong> (a single location). Enormously influential on later European drama.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANEL 5: Quiz -->
+  <section class="panel" id="panel-4">
+    <div class="section-tag">Section 5 — Quick Check</div>
+    <h2 class="section-title">Test your knowledge</h2>
+    <div class="section-body">
+      <div class="quiz-progress-track"><div class="quiz-progress-fill" id="quiz-prog" style="width:0%"></div></div>
+      <div id="quiz-area"></div>
+    </div>
+  </section>
+
+  <!-- PANEL 6: Complete -->
+  <section class="panel" id="panel-5">
+    <div class="complete-wrap">
+      <div class="complete-icon">🏛️</div>
+      <h2 class="complete-title">Lesson complete</h2>
+      <p class="complete-sub">You've covered the origins, architecture, genres, key playwrights, and theatrical conventions of ancient Greek drama — one of the foundations of Western culture.</p>
+      <div class="explore-grid">
+        <button class="explore-btn" onclick="openLink('https://www.britannica.com/art/Greek-theatre')">Read more on Britannica<span>Greek theatre overview</span></button>
+        <button class="explore-btn" onclick="openLink('https://www.ancientgreece.com/s/Theatre/')">Ancient Greece Theatre<span>Primary source overview</span></button>
+        <button class="explore-btn" onclick="openLink('https://www.poetryfoundation.org/learn/glossary-terms/catharsis')">Catharsis explained<span>Poetry Foundation</span></button>
+        <button class="explore-btn" onclick="openLink('https://www.thegreektheater.gr/en/')">Theatre of Dionysus<span>The original theatre site</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- NAV -->
+  <div class="nav-bar">
+    <button class="nav-btn" id="prev-btn" onclick="go(-1)" disabled>← Back</button>
+    <span class="nav-count" id="nav-count">1 / 6</span>
+    <button class="nav-btn primary" id="next-btn" onclick="go(1)">Next →</button>
+  </div>
+
+</main>
+
+<script>
+  const TOTAL = 6;
+  let cur = 0;
+
+  const quizData = [
+    {
+      q: "Greek theatre festivals were held in honour of which god?",
+      opts: ["Apollo","Athena","Dionysus","Zeus"],
+      ans: 2,
+      fb: "Correct! Dionysus was the god of wine, fertility, and theatre — the heart of the City Dionysia festival."
+    },
+    {
+      q: "What is the circular dancing floor at the centre of a Greek theatre called?",
+      opts: ["Skene","Orchestra","Theatron","Parados"],
+      ans: 1,
+      fb: "Right! The orchestra was the circular performance space where the chorus sang and danced."
+    },
+    {
+      q: "Which playwright is credited with introducing a second actor to tragedy?",
+      opts: ["Sophocles","Euripides","Aristophanes","Aeschylus"],
+      ans: 3,
+      fb: "Exactly! Aeschylus introduced the second actor, making genuine dramatic dialogue possible for the first time."
+    },
+    {
+      q: "What does Aristotle's term 'catharsis' describe?",
+      opts: [
+        "A type of Greek mask used in tragedy",
+        "The emotional purging an audience feels after tragedy",
+        "The crane device used to lower gods onto the stage",
+        "The side aisles of the theatre used for entrances"
+      ],
+      ans: 1,
+      fb: "Correct! Catharsis is the purging of pity and fear that Aristotle saw as the therapeutic power of tragedy."
+    }
+  ];
+
+  let qIdx = 0, answered = false, quizDone = false;
+
+  function buildProgress() {
+    const wrap = document.getElementById('prog-dots');
+    wrap.innerHTML = '';
+    for (let i = 0; i < TOTAL; i++) {
+      const d = document.createElement('div');
+      d.className = 'prog-dot' + (i === cur ? ' active' : i < cur ? ' done' : '');
+      wrap.appendChild(d);
+    }
+    document.getElementById('prog-label').textContent = `Section ${cur + 1} of ${TOTAL}`;
+  }
+
+  function buildQuiz() {
+    if (quizDone) return;
+    const area = document.getElementById('quiz-area');
+    const fill = Math.round((qIdx / quizData.length) * 100);
+    document.getElementById('quiz-prog').style.width = fill + '%';
+    const item = quizData[qIdx];
+    area.innerHTML = `
+      <div class="quiz-num">Question ${qIdx + 1} of ${quizData.length}</div>
+      <div class="quiz-q">${item.q}</div>
+      <div class="quiz-opts">${item.opts.map((o, i) => `<button class="quiz-btn" onclick="answer(${i})">${o}</button>`).join('')}</div>
+      <div class="quiz-feedback" id="qfb"></div>
+      <div id="next-q-wrap" style="margin-top:14px;display:none">
+        ${qIdx < quizData.length - 1
+          ? `<button class="nav-btn" onclick="nextQ()">Next question →</button>`
+          : `<button class="nav-btn primary" onclick="finishQuiz()">See results →</button>`}
+      </div>
+    `;
+    answered = false;
+  }
+
+  function answer(i) {
+    if (answered) return;
+    answered = true;
+    const item = quizData[qIdx];
+    const btns = document.querySelectorAll('.quiz-btn');
+    btns.forEach(b => b.disabled = true);
+    btns[item.ans].classList.add('correct');
+    if (i !== item.ans) btns[i].classList.add('wrong');
+    document.getElementById('qfb').textContent = item.fb;
+    document.getElementById('next-q-wrap').style.display = 'block';
+  }
+
+  function nextQ() {
+    qIdx++;
+    buildQuiz();
+  }
+
+  function finishQuiz() {
+    quizDone = true;
+    document.getElementById('quiz-prog').style.width = '100%';
+    document.getElementById('quiz-area').innerHTML = `
+      <div style="text-align:center;padding:1.5rem 0">
+        <div style="font-size:36px;margin-bottom:12px">✅</div>
+        <div style="font-family:'Playfair Display',serif;font-size:18px;font-weight:600;color:#1a1612;margin-bottom:8px">Quiz complete!</div>
+        <div style="font-size:13px;color:#8a7a68">You've worked through all ${quizData.length} questions. Continue to the final section.</div>
+      </div>
+    `;
+    document.getElementById('next-btn').disabled = false;
+  }
+
+  function go(dir) {
+    document.getElementById('panel-' + cur).classList.remove('visible');
+    cur = Math.max(0, Math.min(TOTAL - 1, cur + dir));
+    document.getElementById('panel-' + cur).classList.add('visible');
+    document.getElementById('prev-btn').disabled = cur === 0;
+    document.getElementById('next-btn').disabled = (cur === 4 && !quizDone) || cur === TOTAL - 1;
+    document.getElementById('next-btn').textContent = cur === TOTAL - 2 ? 'Finish →' : 'Next →';
+    document.getElementById('nav-count').textContent = `${cur + 1} / ${TOTAL}`;
+    if (cur === 4) buildQuiz();
+    buildProgress();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function openLink(url) {
+    window.open(url, '_blank');
+  }
+
+  buildProgress();
+  document.getElementById('next-btn').disabled = false;
+</script>
+</body>
+</html>
